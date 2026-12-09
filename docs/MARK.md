@@ -2,7 +2,58 @@
 
 ## Shape, in one sentence
 
-A converging flow: a wide intake on the left that tapers along an expo-out curve to a throat at dead centre, where a six-pointed spike star marks the transformation, and a single bar carries the result out to the right. It ships two ways: knocked out of a solid tile (X1), or floating inside a square frame.
+A converging flow: a wide intake on the left that tapers along an expo-out curve to a throat at dead centre, where a six-pointed spike star marks the transformation, and a single bar carries the result out to the right. It is knocked out of a solid tile, as X1 is. The framed version is set aside from round seven: it made the meaning less obvious and was too dense for a consumer icon.
+
+## Canon V2 (round seven): two lanes
+
+Round seven rebuilds canon twice, by the two methods in `METHOD.md`. One construction, `glyph()` in `src/glyph-v2.mjs`, serves both: every dimension is a fraction of the side. The lanes, their variant sets and my U pick are in `src/marks-r7.mjs`.
+
+| Dimension | P base | U base | U pick (mine) |
+| --- | --- | --- | --- |
+| Bar | 1/5 | 14 = 7/32 | 14 |
+| Vertical spike, from centre | 2/5 | 28 = 7/16 | 28 |
+| Tip margin | 1/10 | 4 = 1/16 | 4 |
+| Vertical base | 1/5, the bar | 14, the bar | 14 |
+| Diagonal spike | 6/25 = 3/5 x vertical | 14 = 1/2 x vertical | 16 = 1/4 of the side |
+| Diagonal base | 3/25 = 3/5 x bar | 7 = 1/2 x bar | 8 = 1/8 of the side |
+| Apex angles | 28.07 / 28.07 deg | 28.07 / 28.07 deg | 28.07 / 28.07 deg |
+| Diagonals rise over the bar | 0.070 (4.46 of 64) | 2.90 of 64 | 4.31 of 64 |
+| Sliver | 1/20 | 1 | 2 = 1/32 |
+| Curve | stretch | stretch | stretch |
+| Bar edges on whole pixels | at 5px and multiples: never at 16, 32, 64 | from 64px | from 64px |
+
+All three keep every spike one triangle: a spike's base is half its length.
+
+Measured against X1 (in 64ths: bar 14.67, vertical 27.5, diagonals rising 3.56): P's bar is 13% thinner and its star a little smaller, since its verticals stop at 2/5 against X1's 0.43; U keeps canon's verticals with a bar just under X1's, but its half-length diagonals barely show, which is why I offer the U pick.
+
+### How the lanes carry a change
+
+In P a change propagates through the rules: diagonals are 3/5 of the vertical and their base 3/5 of the bar. In U every unit count stands alone. In both, a vertical spike's base is the bar. So in P's bar sweep (I1) all six spikes stay one triangle; in U's, the vertical spikes' angle changes with the bar.
+
+### Curve: stretch, or fit and extend
+
+The curve's box runs from the mouth to the centre and from the sliver to the bar's edge. Two ways to place expoOut in it:
+
+- **Stretch**: x runs the box's whole width, half the side. What every round up to six did.
+- **Fit + extend**: the curve keeps the shape it has on the unit square, as wide as the drop is tall, anchored at the mouth; from its end the edge runs flat to the centre. expoOut ends almost flat (slope 0.007 at t = 1), so the join shows no corner. With sliver zero, P's curve is 2/5 square and the flat run 1/10; U's is 25 units and the flat run 7.
+
+The fit methods that anchor at the centre instead were ruled out by the operator before testing: they inset the mouth from the left edge.
+
+### The sliver
+
+The ink left above and below the mouth at the left edge. It insets the curve from the top and the bottom of the side. At 16px a sliver under about half a pixel disappears: canon's 1/64 is a quarter pixel there.
+
+### Crispness, as a formula
+
+A centred bar of height `b` (a fraction of the side) has its edges on whole pixels at size S exactly when `S x (1 - b) / 2` is a whole number, and then at every multiple of S. A fifth: 5px and its multiples, never a power of two. 7/32: 64px up. 3/16: 32px up. 1/4: 8px up. At 16px only 1/8, 1/4 and 3/8 work.
+
+### Measured "from the centre"
+
+Every spike length is measured from the centre, the point all six triangles share. Canon's vertical spike shows 20 units above the bar, but its length is 28. The operator recalled "20" when asking for diagonals of half the vertical; half is 14, of 28.
+
+### The cropped-quarter illusion
+
+Crop the mark to its bottom-left quarter and the bottom-left diagonal spike and half the bottom vertical spike appear as notches in the corner of the ink. Without the rest of the star they read as a rendering fault; the operator read round six's curve panels that way. Outline the spikes wherever the mark is cropped.
 
 ## The reference: X1
 
@@ -93,11 +144,13 @@ A union of six triangles sharing one centre, at the inflection on the bar's cent
 
 - **Easing: `expoOut`**, `1 - 2^(-10t)`. Mirrors and other curves rejected.
 - **Inflection: 50%.**
-- **Diagonals: 0.6 of the vertical**, with the same apex angle as the vertical.
-- **Attachment: float** for framed marks. Attach-both is scrapped.
-- **Bar = frame** for framed marks. A bar heavier than the frame (R75, HEAVY) is scrapped.
 - **Corner radius: 0.**
 - **Angles: 90 and 45 only**, outside the taper.
+- **The cut tile only.** The framed mark is set aside from round seven.
+- **Bar no heavier than 16/64.**
+- **A spike's base is measured through the shared centre**, and the vertical spike's base equals the bar.
+
+Reopened in round seven, so no longer locked: the diagonals' length (0.6 of the vertical is one option among I3's), their base and with it the equal apex angle (I4), and how the curve fits its box (I5). Round six's framed rules (float attachment, bar equal to frame) stand only if the frame returns.
 
 ## Earlier framed finalists
 

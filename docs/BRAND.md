@@ -87,6 +87,7 @@ Recorded so they are not re-proposed. Each was rendered and reviewed.
 | Oscilloscope / CRT chassis | Interesting, but adds complexity and mutates the proportions. Out of brand scope. |
 | Letterform marks (the `r`) | No inherent meaning. Out. |
 | Unframed and inverted-unframed full marks | Out at large size. The inverted *small-size cut* survived separately, see `MARK.md`. |
+| Framed mark (FA, FB) | Set aside in round seven, not rejected: a frame makes the meaning less obvious and is too dense for a consumer icon. FB (frame 1/8, gap 1/16) was the best of them. |
 
 ## Correction log
 
@@ -101,3 +102,5 @@ Errors made and corrected during the work. Kept because they encode real constra
 - Round five's reconstruction of the original option-key mark was hand-placed and rendered its glyph outside its box. Do not hand-place reconstructions either.
 - Px Grotesk Mono's advance is **0.62 em**, not the 0.60 that round five's lockup maths assumed. Metrics are now read from the font files.
 - opentype.js 2's `toPathData` drops close-path commands at some coordinates and fills a letter's counter solid. `src/type.mjs` serialises glyph commands itself.
+- Round six's curve panel cropped the mark to its bottom-left quarter without marking the spikes, and the operator read the spike notches as a rendering fault. Outline the spikes wherever the mark is cropped.
+- A single-process `pnpm build` renamed the masks in every older page whenever a round was added, because `render.mjs` numbers masks with a module-level counter; the committed pages had come from running `src/site.mjs` alone. Each build step now runs in its own process.

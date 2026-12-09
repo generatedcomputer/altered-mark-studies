@@ -4,7 +4,100 @@ The operator's verdicts, round by round, newest first. This is where current fav
 
 Read the latest round's open questions before building anything.
 
-## Round 6 (2026-10-03): delivered, awaiting review
+## Round 7 (2026-12-09): delivered, awaiting review
+
+Built from the review of round 6 below. Live at <https://generated-mark-studies.vercel.app/7/>. Canon V2 in two lanes (see `METHOD.md`): P, the operator's proportion lane, and U, my unit lane. Every variant set below is on the page, one row per option, with the large render, real sizes and 1x pixel views.
+
+Bases, as the operator set them:
+
+| | P base | U base |
+| --- | --- | --- |
+| Bar | 1/5 | 14/64 (7/32) |
+| Vertical spike, from centre | 2/5 (tip margin 1/10) | 28/64 (tip margin 4) |
+| Vertical base | the bar | the bar |
+| Diagonal length | 3/5 x vertical = 6/25 | 14/64 (half the vertical) |
+| Diagonal base | 3/5 x bar = 3/25 | 7/64 (half the bar) |
+| Sliver | 1/20 | 1/64 (canon's) |
+| Curve | stretch | stretch |
+| Lockup | text 3/5 of icon height, gap 3/5 of icon width | text 5/8, gap 5/8 |
+| Word | Berkeley Mono Bold, tracking 0 | same |
+| Stacked | leading 1, left-aligned | same |
+
+Both bases make all six spikes one triangle (apex 28.07 degrees). Also offered: **my U pick**, the U base with diagonals 16 and base 8 (1/4 and 1/8 of the side) and sliver 2, because the U base's diagonals rise only 2.9 units over the bar (X1: 3.6).
+
+Variant sets on the page:
+
+- **I1 bar.** P: 3/16, 1/5, 5/24, 7/32, 9/40, 11/48. U: 12 to 16 of 64.
+- **I2 vertical spike.** P: 2/5, 17/40, 9/20 (tip margins 1/10, 3/40, 1/20). U: 24 to 28.
+- **I3 diagonal length.** P: 2/5, 1/2, 3/5, 7/10, 4/5 of the vertical. U: 14 to 18.
+- **I4 diagonal base.** P: 1/10 of side, 3/5 bar, 3/20 of side, 4/5 bar, 1 bar. U: 7, 8, 10, 12, 14.
+- **I5 curve fit**, sliver zero: stretch, or fit + extend (the curve at its own square shape from the mouth, then flat to the centre).
+- **I6 sliver.** P: 1/40, 1/20, 3/50, 3/40, 2/25, 1/10, 3/20. U: 1, 2, 3, 4, 6, 8.
+- **W1 weight** 500 to 900, both lanes. **W2 tracking**, plus and minus: P 1/40, 1/20, 1/10, 1/5 em; U 1/64 to 1/4 em.
+- **S1 leading**, 1 plus or minus the W2 steps, plus 1.4 (P) and 1.5 (U).
+- **L1 text height** of the icon: P 3/10, 2/5, 1/2, 3/5, 7/10, 4/5; U 3/8, 1/2, 5/8, 3/4, 7/8. **L2 gap** of the icon width: P every tenth from 3/10 to 9/10; U 1/4, 3/8, 1/2, 5/8, 3/4, 7/8.
+
+Open questions put to the operator:
+
+1. For each icon set, I1 to I6: a P pick, a U pick, or neither.
+2. Whether one lane leads, or the final mark mixes picks from both.
+3. The U pick: adopt it as the U base, or keep the base as set.
+4. W1 weight and W2 tracking.
+5. S1 leading.
+6. L1 text size and L2 gap, per lane.
+7. Whether to draw a pixel-snapped 16px cut, the only way a bar between 1/8 and 1/4 can be crisp at 16px.
+
+Flagged to the operator, so not re-litigated: round four already judged tracking of -0.022 em cramped and +0.065 em too open, so most W2 steps are outside the live range; from -1/5 em the l and t overlap. Black (900) was ruled out in round four and is back only because it was asked for. The P base's vertical spike (2/5) is a little shorter than X1's (0.43); I2's 17/40 is closest to X1.
+
+## Review of round 6 (voice note 2026-10-03, review 2026-12-09)
+
+The voice note was recorded on 2026-10-03 for the continuation and given with the review on 2026-12-09, when the repository moved. The method it describes is written up in `METHOD.md`.
+
+### Direction: Canon V2, in two lanes
+
+- Round six's results "look pretty good", but canon's gap looks slightly too big: **the bar should be a little narrower** than canon's 1/4, and possibly a little narrower than X1's 11/48. "X1 is pretty girthy, but with the canon it just feels a tiny bit too wide."
+- Rebuild as **Canon V2** down two lanes: **P**, the operator's proportion lane (a fifth for the bar, the rest following), and **U**, the unit lane on 64, which is mine to do "really well". The operator prefers proportions but wants both paths complete and independent.
+- Named options as the operator listed them are recorded in the round 7 section above.
+- The operator likes that X1 picked 11/48 and 0.86 by eye and that round five lost them by reusing frame bars: reusing the bar's proportion for everything else is the foundation of the P lane.
+- Spike anchoring stays as built. Anchoring vertical spikes at the bar's top edge was considered and dropped: diagonals could not do the same without stray corners, and the star needs one shared centre. "Good job there."
+
+### Bases for every lane
+
+- **Icon:** X1 is still the best visually; canon goes with it as the rules version. V2 refines from both.
+- **Word:** Berkeley Mono Bold, tracking 0. The typeface is decided: Berkeley Mono. Geist Mono and Px Grotesk Mono are out for the logo.
+- **Lockup:** icon 1.25 em (1.5 em close behind) with a smaller gap than round six's 1.5 cells, about 1.25 cells. In round seven's terms that is text 0.595 of the icon and a gap of exactly 3/5 of it.
+- **Stacked:** leading 1, **left-aligned with the period under the a**. The hanging-period version is rejected.
+
+### Answers to round six's open questions
+
+1. X1 or canon: nuanced, and superseded by V2. X1's look is slightly preferred.
+2. Diagonals 0.6 or 0.7: 0.6 (3/5) is one of the options; many more are tested. Not past 0.7 at the current bar thickness.
+3. Framed: **set aside.** FB (frame 1/8, gap 1/16) was the best of them, but a frame makes the meaning less obvious and is too dense for a consumer icon. From round seven, only the cut tile.
+4. Typeface: Berkeley Mono.
+5. Lockup size and gap: as above.
+6. Stacked: leading 1, left-aligned.
+
+### Comments on the round six page
+
+- Do not go thicker than a 16/64 bar.
+- **The construction drawings, measurements, colours and star diagrams are exactly what the operator needs.** Use them again for any major conclusive design.
+- The separate curve sheet is no longer needed: the construction drawing showing the curve's start, end and sliver is enough.
+- The "zigzag" the operator saw in the curve panels was the star's bottom-left spikes, cropped. Explained in round seven; spikes are now outlined wherever the mark is cropped.
+- Round five's B6 and R75 cuts "look terrible": thin bars and spindly diagonals. Explained plainly in round seven: those bars were drawn for a framed window and not scaled up when the frame came off.
+
+### Presentation, from now on
+
+- **No alternating light and dark rows.** A light and dark switch sits in the top bar, and **the D key** flips it in place. Renders flip; nothing reloads.
+- Compare weights and spacing on white: light is the default.
+- **One row per option:** the large render at about half the page, and small versions (64 to 16px, or 64 to 16px tall for lockups) in the same row, so each option is seen far away and up close at once.
+- Text-only variants are still shown beside the base icon, because that is where the word will live.
+- Treat the word as outlined artwork, as with Illustrator's Create Outlines: every measurement uses its ink box, not its em box or side bearings.
+
+### Type questions
+
+The operator asked whether `font-kerning`, `font-optical-sizing` and `text-rendering: optimizeLegibility` change anything. Tested pixel for pixel in round seven: they do not. The answer and its reasons are in `TYPE.md`.
+
+## Round 6 (2026-10-03): delivered, reviewed 2026-12-09
 
 Built from the operator's review of rounds 4 and 5 below. Live at <https://generated-mark-studies.vercel.app/6/>.
 
