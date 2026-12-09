@@ -30,11 +30,13 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 
 - **Default to no Vercel writes.** No deploys, no project creation, no configuration changes without an explicit instruction for that action. The operator owns the project; pushing `main` is the normal way to deploy.
 
-- Team `team_pXupCFZg7PgjbRtGurBP4Vpb` (slug `generatedcomputer`, "GENERATED Computer"). Project `generated-mark-studies`, `prj_YSn0Epwtm7FK5J7ri3rSXpuWPNc3`, served at <https://generated-mark-studies.vercel.app>, git-linked to `generatedcomputer/altered-mark-studies`, production branch `main`. Deployment happens automatically when `main` is pushed. Project settings are left at defaults so `vercel.json` governs the build.
+- Team `team_pXupCFZg7PgjbRtGurBP4Vpb` (slug `generatedcomputer`, "GENERATED Computer"). Project **`altered-mark-studies`**, `prj_YSn0Epwtm7FK5J7ri3rSXpuWPNc3`, served at <https://generated-mark-studies.vercel.app>, git-linked to `generatedcomputer/altered-mark-studies`, production branch `main`. Deployment happens automatically when `main` is pushed; pushes to other branches get preview deploys behind Vercel's login. Project settings are left at defaults so `vercel.json` governs the build.
+
+- **Why the URL still says generated.** The project was renamed to match the repo on 2026-12-09, with the operator's go-ahead. `altered-mark-studies.vercel.app` is held by another account's project, the round five scratch deploy, which still serves round five; adding it was refused with `owned-on-other-team`. If the operator removes that old project, the domain can be moved here.
 
 - API access: a `VERCEL_TOKEN` network secret is injected by the session proxy for `vercel.com`, so call `https://vercel.com/api/...` with `teamId=team_pXupCFZg7PgjbRtGurBP4Vpb` and no auth header. Requests to `api.vercel.com` arrive without the token and fail.
 
-- History: the original project (`prj_M3kApApZlXqJYKBXeaWyl7K0uOwy`) lived on the previous account and is not reachable from the new one. On 2026-12-09 the operator moved the repo and explicitly asked for a redeploy; the project above was created then with the same name and settings, and the same URL.
+- History: the original project (`prj_M3kApApZlXqJYKBXeaWyl7K0uOwy`) lived on the previous account; the operator deleted it when they moved the repo. On 2026-12-09 they asked for a redeploy; the project above was created then with the same name, settings and URL, and renamed later that day.
 
 - `site/` is committed and served as-is. `vercel.json` sets `outputDirectory` to `site` and stubs out both the install and build commands, so a deploy is a file copy and cannot fail on a toolchain problem. If a change needs to appear on the live gallery, regenerate `site/` locally with `pnpm build` and commit the result.
 
@@ -52,9 +54,11 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 
 # The Work
 
-- The subject is the ALTERED brand mark and wordmark for the `usealtered.com` to `altered.computer` rebrand. Six rounds of studies exist; the mark is in refinement, not finished.
+- The subject is the ALTERED brand mark and wordmark for the `usealtered.com` to `altered.computer` rebrand. Seven rounds of studies exist; the mark is in refinement, not finished.
 
-- **Read `docs/` before proposing anything.** `docs/README.md` indexes it. `docs/REVIEWS.md` holds the operator's verdicts round by round, which is where the current favourites and the reasons behind them live. `docs/MARK.md` holds the parameters and the rejected list; `docs/BRAND.md` holds the brief, the meaning ruling and the rejected concept table.
+- **From round seven, everything goes down two lanes**: P, the operator's proportion method, and U, the unit method the operator asked the agent to make its own. Read `docs/METHOD.md` before proposing any number. Name each option by set, lane and value (for example "I1 P 7/32"); state P numbers as fractions and U numbers in 64ths.
+
+- **Read `docs/` before proposing anything.** `docs/README.md` indexes it. `docs/REVIEWS.md` holds the operator's verdicts round by round, which is where the current favourites and the reasons behind them live. `docs/METHOD.md` holds the two-lane method; `docs/MARK.md` the parameters and the rejected list; `docs/BRAND.md` the brief, the meaning ruling and the rejected concept table.
 
 - Do not re-propose a rejected direction without new reasoning. The operator rejects by name and remembers.
 
@@ -69,6 +73,16 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 - **Look at every sheet before delivering it.** Open the PNG and check it against what it claims: nothing cropped or off the edge, labels not overlapping, the shape matching its description. Round five shipped a sheet with panels off the right edge and a lockup with the icon centred on the baseline; both would have been caught by looking. `sheetkit.bounds()` catches overflow mechanically; the rest needs eyes.
 
 - Always include the small sizes. A mark that fails at 16px has failed.
+
+- **Present one row per option**: the large render at about half the page, and in the same row its small sizes (for icons 128 to 16px plus 1x pixel views; for lockups the whole lockup at 64 to 16px tall). Open each icon set with a strip of all its options side by side.
+
+- **Never alternate light and dark rows.** Every page from round seven has a light and dark switch in the top bar, and the D key flips it in place. Light is the default: the operator compares on white.
+
+- **Show text variants beside the base icon**, never as a bare word: the word will always live next to the icon.
+
+- **Measure type by its ink**, as if outlined: no em box or side bearings in any spacing.
+
+- **Draw the construction in full for every conclusive design**: grid, the curve with its start, end and sliver, dimension tapes with the reason for each length, and the star with every triangle whole. The operator relies on these. A separate curve sheet is not needed.
 
 - Be direct about flaws, including in the operator's own choices, and say so plainly rather than hedging.
 
@@ -100,11 +114,13 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 
 - Geometry is generated from parameters, never hand-placed. If a shape cannot be re-derived by changing a number, it is wrong.
 
-- Rounds one to five must keep rebuilding byte-for-byte against what is committed (round two excepted, see `docs/PIPELINE.md`). New shared code goes in new modules rather than edits to old rounds.
+- Rounds one to six must keep rebuilding byte-for-byte against what is committed (round two excepted, see `docs/PIPELINE.md`). New shared code goes in new modules rather than edits to old rounds.
 
 # Pipeline Traps
 
 Each of these has already cost a round. See `docs/PIPELINE.md`.
+
+- **Shared mask counter.** `render.mjs` numbers masks with a module-level counter, so anything drawn earlier in the same process renames every later mask. `scripts/build-all.mjs` runs each step in its own process; keep it that way.
 
 - **Silent font fallback.** `resvg` substitutes the default family without warning. Run `assertFaces` from `src/fontguard.mjs` before producing any specimen sheet that uses `<text>`. Wordmarks from round six on are outlined from the font file with `src/type.mjs`, which cannot fall back.
 

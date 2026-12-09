@@ -9,6 +9,16 @@ Every study is generated, not drawn. No Illustrator, no hand-placed vertices.
 3. **Rasterisation with `@resvg/resvg-js`.** A Rust SVG renderer with Node bindings. Contact sheets are themselves SVGs containing every mark, rasterised in one pass.
 4. **Deployment.** Inline SVG in a static HTML gallery pushed to Vercel, so the marks stay resolution-independent on a phone.
 
+## From round seven: merged outlines, drawn live
+
+Round seven changes two links of the chain, for round seven on; earlier rounds are untouched.
+
+- **Ink, not masks.** `src/glyph-v2.mjs` builds the voids (the funnel with its bar, and six triangles) and subtracts them from the square with `polygon-clipping`. The result is plain polygons: always exactly two solid halves, which the build checks. That is the merged, overlap-free outline the final exports need, and it lets a mark be one `<path>` in any colour.
+- **The curve is sampled adaptively**, subdividing until no chord strays more than a ten-thousandth of the side from expoOut (0.05px at 512px). Round six's 72 even steps were visibly faceted near the bend at large sizes.
+- **The gallery draws live.** Round seven's page carries one `<defs>` block of shared outlines (each icon one path on a 1024 field, each word one path at 1000 units to the em) and every render is an inline `<svg>` that `<use>`s them, filled with a CSS variable. So the light and dark switch recolours every render in place, and a 16px render is 16 CSS pixels at the viewer's own screen sharpness, which is what a real 16px icon looks like on that screen.
+- **Rasters are kept only where they must be.** Construction drawings are PNGs at twice size (2160px wide, shown at 1080) so they stay sharp on a retina screen; they stay on their dark board in both modes. The **pixel views** are 1x rasters of each icon at 16 and 32px, white ink on transparent, enlarged with `image-rendering: pixelated`; in light mode a `brightness(0.251)` filter turns the white ink into `#404040`. They show what a 1x display or a favicon gets.
+- **X1 and canon in round seven** are read from round six's own glyph objects (`fromR6`). The build rasterises both ways at 512px and fails if any pixel differs by more than 64/255 or more than 0.5% of pixels differ; the measured worst is 48/255 on about 950 edge pixels, all on the curve.
+
 ## What this means for reuse
 
 **The SVG is the source of truth and it is directly reusable.** These are not traced images. Every exported file is clean geometry: a handful of `<path>` elements with integer or three-decimal coordinates, no embedded rasters, no clipping hacks. They can be pasted straight into the repo, opened in Illustrator, or fed to a favicon generator.
@@ -41,12 +51,21 @@ Practical notes for downstream use:
 | `sheetkit.mjs` | shared sheet plumbing from round 6 on, including the overflow check |
 | `sheets-r6-*.mjs` | round 6's construction, ladder and type sheets; `sheets-r6.mjs` runs them |
 | `page-r6.mjs` | round 6's gallery page, with number tables written from the glyph objects |
-| `site.mjs` | assembles `site/` from every round |
+| `glyph-v2.mjs` | from round 7: Canon V2 as fractions of the side, stretch or fit curves, merged ink polygons, the crispness formula |
+| `lockup-v2.mjs` | from round 7: lockups by ink, text height and gap as fractions of the icon; the stacked text |
+| `marks-r7.mjs` | round 7's two lanes, their bases, my U pick and every variant set |
+| `sheets-r7-construct.mjs` | round 7's construction, star and curve-fit drawings, labelled per lane |
+| `sheets-r7.mjs` | round 7's rasters: the drawings, the pixel views, the X1 and canon checks |
+| `page-r7.mjs` | round 7's page: shared outlines, one row per option, strips, tables, notes |
+| `site.mjs` | assembles `site/` from every round; round 7 adds the themed stylesheet and the light and dark switch |
 
 ```sh
 pnpm install
 pnpm build        # regenerates build/ and site/
 ```
+
+`scripts/font-settings.mjs` is a test, not a build step: it renders the wordmark in Chromium under
+each CSS font setting and reports which change any pixel (needs Playwright; see `TYPE.md`).
 
 `build/` is throwaway and gitignored. `site/` is committed, because Vercel serves it
 directly with no build step: `vercel.json` stubs out the install and build commands so a
@@ -54,10 +73,17 @@ deploy is a file copy. Without that stub Vercel finds the `build` script and run
 generator on its own machine, which has none of the system fonts, and every label in the
 gallery would be re-rendered in a fallback face.
 
-Rounds 1, 3, 4 and 5 rebuild byte-for-byte identical to what is committed, now on any
+Rounds 1, 3, 4, 5 and 6 rebuild byte-for-byte identical to what is committed, now on any
 machine, because the label face is vendored. Round 2 does not, because its type studies use
 Archivo and Martian Mono as labelled stand-ins and those two are not in `fonts/`: after a full
-build, restore its sheets with `git checkout -- site/2/sheets`. Round 6 is deterministic.
+build, restore its sheets with `git checkout -- site/2/sheets`. Round 7 is deterministic.
+
+**Each build step runs in its own process** (`scripts/build-all.mjs`). `render.mjs` numbers SVG
+masks with a module-level counter, so when every step shared one process, each page's mask ids
+depended on how many masks the steps before it had drawn. Adding round seven's sheets renamed
+every mask in rounds two to six's pages: harmless to the eye, but hundreds of lines of noise in a
+diff. The committed pages had been built by running `src/site.mjs` alone, so a full `pnpm build`
+had never reproduced them byte for byte. Separate processes start every step from zero.
 
 ## Verifying a round before it ships
 
@@ -66,8 +92,10 @@ build, restore its sheets with `git checkout -- site/2/sheets`. Round 6 is deter
 2. Open every new PNG and look at it. Check nothing is cropped or off an edge, labels do not
    collide, and each shape matches what its caption claims. The operator found three broken
    sheets in round 5 that a look would have caught.
-3. Serve `site/` locally (`python3 -m http.server` in `site/`) and load the page at phone
-   width with Playwright: no horizontal scroll, every image loads.
+3. Serve `site/` locally (`python3 -m http.server` in `site/`) and load the page with
+   Playwright at 1440px and at phone width (390px): no horizontal scroll, every image loads,
+   every `<use>` resolves, no console errors. From round seven also press D and check the dark
+   mode, and screenshot each section to look at it, since the renders are live SVG, not PNGs.
 4. When a round reuses a picked mark, assert its paths equal the original's. Round 6 does this
    for X1 in `src/glyph.mjs`'s `x1()`, checked against round 4.
 
