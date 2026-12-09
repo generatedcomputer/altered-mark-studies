@@ -7,6 +7,7 @@ import { marks as marksV4, FAMILIES as FAMILIES_V4 } from "./marks-r4.mjs"
 import { marks as marksV5, FAMILIES as FAMILIES_V5 } from "./marks-r5.mjs"
 import { renderMark as renderV2, SCHEMES } from "./render.mjs"
 import { page6 } from "./page-r6.mjs"
+import { page7 } from "./page-r7.mjs"
 
 import { SITE, sheets } from "./paths.mjs"
 
@@ -16,6 +17,7 @@ const SHEETS3 = sheets(3)
 const SHEETS4 = sheets(4)
 const SHEETS5 = sheets(5)
 const SHEETS6 = sheets(6)
+const SHEETS7 = sheets(7)
 
 const OUT = SITE
 
@@ -64,7 +66,7 @@ const CSS = `
   ol.open { font-size:12.5px; line-height:1.8; color:var(--mute); padding-left:20px; max-width:78ch; }
 `
 
-const nav = current => `
+const nav = (current, tools = "") => `
 <nav>
   <a href="/1/" class="${current === 1 ? "on" : ""}">ROUND 1</a>
   <a href="/2/" class="${current === 2 ? "on" : ""}">ROUND 2</a>
@@ -72,22 +74,153 @@ const nav = current => `
   <a href="/4/" class="${current === 4 ? "on" : ""}">ROUND 4</a>
   <a href="/5/" class="${current === 5 ? "on" : ""}">ROUND 5</a>
   <a href="/6/" class="${current === 6 ? "on" : ""}">ROUND 6</a>
+  <a href="/7/" class="${current === 7 ? "on" : ""}">ROUND 7</a>${tools}
 </nav>`
 
-const page = ({ title, lede, current, body }) => `<!doctype html>
-<html lang="en">
+//  ------------------------------------------------------------------- round 7 theme
+
+//  From round seven the page has two themes. The palette is the brand's: #FFFFFF on
+//  #101010 for dark, #404040 on #FFFFFF for light. Light is the default because the
+//  operator compares weights and spacing on white.
+const CSS7 = `
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+  html[data-theme="light"] { --ink:#404040; --bg:#FFFFFF; --panel:#F4F4F4; --line:#DCDCDC; --mute:#808080; --hot:#101010; --o1:#B07D00; --o2:#0A78B5; --o3:#C0148F; color-scheme:light; }
+  html[data-theme="dark"] { --ink:#FFFFFF; --bg:#101010; --panel:#181818; --line:#282828; --mute:#808080; --hot:#FFFFFF; --o1:#F5B700; --o2:#14B8FF; --o3:#FF3DCB; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace; -webkit-font-smoothing:antialiased; font-variant-ligatures:none; }
+  a { color:inherit; }
+  body > header { padding:28px 20px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0 0 8px; font-size:19px; letter-spacing:2px; font-weight:700; }
+  p.lede { margin:0; font-size:13px; line-height:1.6; color:var(--mute); max-width:76ch; }
+  body > nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:5; }
+  body > nav a { display:inline-block; padding:8px 14px; border:1px solid var(--line); font-size:12px; text-decoration:none; letter-spacing:1px; }
+  body > nav a.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .theme { margin-left:auto; display:flex; align-items:center; }
+  .theme button { font:inherit; font-size:12px; letter-spacing:1px; padding:8px 12px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  .theme button + button { border-left:none; }
+  .theme button.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .theme kbd { font:inherit; font-size:11px; color:var(--mute); margin-left:10px; }
+  section { padding:26px 20px; border-bottom:1px solid var(--line); scroll-margin-top:64px; }
+  article { scroll-margin-top:64px; }
+  h2 { margin:0 0 10px; font-size:16px; letter-spacing:1px; display:flex; flex-wrap:wrap; align-items:baseline; gap:14px; }
+  h2 a.up { font-size:11px; font-weight:400; color:var(--mute); text-decoration:none; letter-spacing:0; }
+  h3 { margin:30px 0 12px; font-size:12.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--mute); }
+  section > p { font-size:12.5px; line-height:1.7; color:var(--mute); max-width:84ch; margin:0 0 10px; }
+  section > p b { color:var(--ink); }
+  nav.toc { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+  nav.toc a { font-size:12px; padding:6px 10px; border:1px solid var(--line); text-decoration:none; }
+  svg.defs { position:absolute; width:0; height:0; overflow:hidden; }
+  svg.m { display:block; fill:var(--ink); }
+  .row { padding:22px 0 26px; border-top:1px solid var(--line); }
+  .rh { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:16px; font-size:12px; }
+  .rh .k { color:var(--mute); letter-spacing:1px; }
+  .rh b { font-size:15px; }
+  .rh .base { border:1px solid var(--ink); padding:1px 7px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+  .rh .note { color:var(--mute); }
+  .rb { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+  .big.sq { flex:0 0 min(50%, 512px); }
+  .big.sq svg { width:100%; height:auto; }
+  .big.lk, .big.st { max-width:100%; }
+  .big.lk svg, .big.st svg { max-width:100%; height:auto; }
+  .side { flex:1 1 280px; min-width:0; }
+  .smalls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:20px; }
+  .smalls figure { margin:0; }
+  .smalls figcaption { font-size:11px; color:var(--mute); padding-top:6px; }
+  .smalls.col { flex-direction:column; align-items:flex-start; gap:16px; }
+  .smalls figure.h { display:flex; align-items:center; gap:12px; }
+  .smalls figure.h figcaption { padding:0; width:76px; flex:none; }
+  .smalls.col { max-width:100%; }
+  .smalls figure.h { max-width:100%; }
+  .smalls figure.h svg { max-width:100%; height:auto; }
+  .pxv { display:flex; flex-wrap:wrap; gap:20px; margin-top:22px; }
+  .pxv figure { margin:0; }
+  .pxv figcaption { font-size:11px; color:var(--mute); padding-top:6px; }
+  .pxbox { display:inline-block; line-height:0; border:1px solid var(--line); background:var(--bg); }
+  img.px { display:block; image-rendering:crisp-edges; image-rendering:pixelated; }
+  html[data-theme="light"] img.px { filter:brightness(0.251); }
+  .spec { font-size:12px; line-height:1.8; color:var(--mute); margin:18px 0 0; display:flex; flex-wrap:wrap; gap:0 18px; }
+  .spec .hot { color:var(--hot); font-weight:700; }
+  .facts { list-style:none; padding:0; margin:8px 0 0; font-size:12px; line-height:1.8; color:var(--mute); }
+  .strip { display:grid; grid-template-columns:repeat(var(--n), minmax(0, 1fr)); gap:16px; max-width:calc(var(--n) * 200px); margin:6px 0 10px; }
+  .strip a { text-decoration:none; display:block; min-width:0; }
+  .strip .sq svg { width:100%; height:auto; }
+  .strip .tiny { display:flex; gap:10px; align-items:flex-end; padding-top:10px; }
+  .strip span { display:block; font-size:11px; color:var(--mute); padding-top:6px; }
+  .strip span b { color:var(--ink); }
+  .overlay { margin:28px 0 0; max-width:512px; }
+  .overlay svg { width:100%; height:auto; display:block; }
+  .overlay .ovbg { fill:var(--panel); }
+  .overlay .ov { fill:none; stroke-width:3; stroke-linejoin:round; }
+  .overlay .ov.o1 { stroke:var(--o1); }
+  .overlay .ov.o2 { stroke:var(--o2); }
+  .overlay .ov.o3 { stroke:var(--o3); }
+  .overlay figcaption { font-size:12px; line-height:1.6; color:var(--mute); padding-top:10px; }
+  .overlay figcaption .o1 { color:var(--o1); } .overlay figcaption .o2 { color:var(--o2); } .overlay figcaption .o3 { color:var(--o3); }
+  img.sheet { width:100%; max-width:1080px; height:auto; display:block; border:1px solid var(--line); margin:0 0 18px; border-radius:4px; }
+  .tbl { overflow-x:auto; margin:18px 0; }
+  table { border-collapse:collapse; font-size:12px; line-height:1.5; min-width:560px; }
+  th, td { text-align:left; padding:7px 14px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:400; }
+  td:first-child { white-space:nowrap; }
+  td small { color:var(--mute); }
+  ol.open { font-size:12.5px; line-height:1.8; color:var(--mute); padding-left:20px; max-width:84ch; }
+  footer { padding:24px 20px 60px; color:var(--mute); font-size:12px; line-height:1.7; }
+  @media (max-width: 760px) {
+    .big.sq { flex-basis:100%; }
+    .strip { grid-template-columns:repeat(var(--n), 110px); overflow-x:auto; max-width:none; }
+    .theme kbd { display:none; }
+    .theme { margin-left:0; }
+    .smalls figure.h { flex-direction:column; align-items:flex-start; gap:6px; }
+    body > nav { position:static; }
+    section, article { scroll-margin-top:0; }
+  }
+`
+
+//  Set before first paint, so a stored dark choice never flashes white.
+const THEME_HEAD = `<script>try{document.documentElement.dataset.theme=localStorage.getItem("altered-theme")||"light"}catch(e){}</script>
+`
+
+const THEME_TOOLS = `
+  <div class="theme" role="group" aria-label="Theme"><button type="button" data-theme-to="light">LIGHT</button><button type="button" data-theme-to="dark">DARK</button><kbd title="press D to flip">D</kbd></div>`
+
+//  The switch and the D key. The choice is kept, so every round from seven on opens in it.
+const THEME_TAIL = `<script>
+(() => {
+  const root = document.documentElement
+  const set = t => {
+    root.dataset.theme = t
+    try { localStorage.setItem("altered-theme", t) } catch (e) {}
+    for (const b of document.querySelectorAll("[data-theme-to]")) b.classList.toggle("on", b.dataset.themeTo === t)
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-to]")
+    if (b) set(b.dataset.themeTo)
+  })
+  document.addEventListener("keydown", e => {
+    if (e.key !== "d" && e.key !== "D") return
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return
+    set(root.dataset.theme === "dark" ? "light" : "dark")
+  })
+  set(root.dataset.theme || "light")
+})()
+</script>
+`
+
+const page = ({ title, lede, current, body, css = CSS, head = "", tools = "", tail = "", theme = null }) => `<!doctype html>
+<html lang="en"${theme ? ` data-theme="${theme}"` : ""}>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>ALTERED / ${title}</title>
-<style>${CSS}</style>
+${head}<style>${css}</style>
 </head>
 <body>
 <header><h1>${title}</h1><p class="lede">${lede}</p></header>
-${nav(current)}
+${nav(current, tools)}
 ${body}
-<footer>ALTERED / mark studies. Not brand-final. Generated from alteredcomputer/generated-mark-studies.</footer>
-</body>
+<footer>ALTERED / mark studies. Not brand-final. Generated from generatedcomputer/altered-mark-studies.</footer>
+${tail}</body>
 </html>`
 
 //  ------------------------------------------------------------------- round 1
@@ -163,6 +296,8 @@ const build = () => {
     mkdirSync(`${OUT}/4/sheets`, { recursive: true })
     mkdirSync(`${OUT}/5/sheets`, { recursive: true })
     mkdirSync(`${OUT}/6/sheets`, { recursive: true })
+    mkdirSync(`${OUT}/7/sheets`, { recursive: true })
+    mkdirSync(`${OUT}/7/px`, { recursive: true })
 
     const s1 = readdirSync(SHEETS1).filter(f => f.endsWith(".png")).sort()
     const s2 = readdirSync(SHEETS2).filter(f => f.endsWith(".png")).sort()
@@ -274,9 +409,20 @@ const build = () => {
 
     writeFileSync(`${OUT}/6/index.html`, page({ title: page6.title, lede: page6.lede, current: 6, body: page6.body({ card: cardV3, sheetSection }) }))
 
-    writeFileSync(`${OUT}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/6/">`)
+    const s7 = readdirSync(SHEETS7).filter(f => f.endsWith(".png")).sort()
+    const px7 = readdirSync(`${SHEETS7}/px`).filter(f => f.endsWith(".png")).sort()
 
-    console.log(`site: r1 ${marksV1.length + wideMarks.length} marks/${s1.length} sheets · r2 ${marksV2.length}/${s2.length} · r3 ${marksV3.length}/${s3.length}`)
+    for (const f of s7) copyFileSync(`${SHEETS7}/${f}`, `${OUT}/7/sheets/${f}`)
+    for (const f of px7) copyFileSync(`${SHEETS7}/px/${f}`, `${OUT}/7/px/${f}`)
+
+    writeFileSync(
+        `${OUT}/7/index.html`,
+        page({ title: page7.title, lede: page7.lede, current: 7, body: page7.body(), css: CSS7, head: THEME_HEAD, tools: THEME_TOOLS, tail: THEME_TAIL, theme: "light" })
+    )
+
+    writeFileSync(`${OUT}/index.html`, `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/7/">`)
+
+    console.log(`site: r1 ${marksV1.length + wideMarks.length} marks/${s1.length} sheets · r2 ${marksV2.length}/${s2.length} · r3 ${marksV3.length}/${s3.length} · r7 ${s7.length} sheets, ${px7.length} pixel views`)
 }
 
 build()
