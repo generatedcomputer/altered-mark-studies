@@ -13,6 +13,9 @@ import { FONTS } from "./paths.mjs"
 const FACES = {
     bm700: { file: "BerkeleyMono-Bold.ttf", name: "Berkeley Mono Bold" },
     bm500: { file: "BerkeleyMono-Medium.ttf", name: "Berkeley Mono Medium" },
+    bm600: { file: "BerkeleyMono-SemiBold.ttf", name: "Berkeley Mono SemiBold" },
+    bm800: { file: "BerkeleyMono-ExtraBold.ttf", name: "Berkeley Mono ExtraBold" },
+    bm900: { file: "BerkeleyMono-Black.ttf", name: "Berkeley Mono Black" },
     px700: { file: "px/PxGroteskMonoTrial-Bold.otf", name: "Px Grotesk Mono Bold" },
     geist500: { file: "geist-mono/GeistMono-Medium.ttf", name: "Geist Mono Medium" },
     geist700: { file: "geist-mono/GeistMono-Bold.ttf", name: "Geist Mono Bold" }
