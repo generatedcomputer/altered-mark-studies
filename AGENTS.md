@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Operating rules for agents working in `alteredcomputer/generated-mark-studies`. Read this in full before acting. Where it conflicts with habit or with another repository's conventions, this file wins.
+Operating rules for agents working in `generatedcomputer/altered-mark-studies`. Read this in full before acting. Where it conflicts with habit or with another repository's conventions, this file wins.
 
 The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here; this file is the single source of operating rules for either tool.
 
@@ -12,7 +12,7 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 
 - Never assume a prior instruction generalises. "Delete this PR" authorises one deletion, not a policy of deleting PRs.
 
-- The GitHub organisation was renamed from `usealtered` to **`alteredcomputer`**. Use the new name for all remote work.
+- This repository moved on 2026-12-09 from `alteredcomputer/generated-mark-studies` to **`generatedcomputer/altered-mark-studies`**. Use the new location for all remote work. (Earlier, the organisation was renamed from `usealtered` to `alteredcomputer`.)
 
 # Git
 
@@ -22,13 +22,19 @@ The work moved from Cursor to Claude Code at round six. `CLAUDE.md` points here;
 
 - Commit in small, logical, conventional-commit-style commits. Never force push. Never rewrite history on `main`.
 
-- **Never write to `alteredcomputer/altered` or any other repository.** Reading them is fine. This work was deliberately moved out of the main repo; do not put it back. A stale closed PR there (#33) cannot be deleted through the API; the operator has accepted it. Leave it alone.
+- **Never write to the main ALTERED repository (`alteredcomputer/altered` when last checked) or any other repository.** Reading them is fine. This work was deliberately moved out of the main repo; do not put it back. A stale closed PR there (#33) cannot be deleted through the API; the operator has accepted it. Leave it alone.
 
 # Vercel
 
-- **Never write to Vercel.** No deploys, no project creation, no configuration changes. The operator owns the project and its git connection.
+- **Scope: this repository and its one Vercel project only.** The Vercel team below holds other work; do not read, list or touch anything in it beyond this project unless the operator says so for that specific action.
 
-- Reads are permitted. Project `prj_M3kApApZlXqJYKBXeaWyl7K0uOwy`, served at <https://generated-mark-studies.vercel.app>. Deployment happens automatically when `main` is pushed.
+- **Default to no Vercel writes.** No deploys, no project creation, no configuration changes without an explicit instruction for that action. The operator owns the project; pushing `main` is the normal way to deploy.
+
+- Team `team_pXupCFZg7PgjbRtGurBP4Vpb` (slug `generatedcomputer`, "GENERATED Computer"). Project `generated-mark-studies`, `prj_YSn0Epwtm7FK5J7ri3rSXpuWPNc3`, served at <https://generated-mark-studies.vercel.app>, git-linked to `generatedcomputer/altered-mark-studies`, production branch `main`. Deployment happens automatically when `main` is pushed. Project settings are left at defaults so `vercel.json` governs the build.
+
+- API access: a `VERCEL_TOKEN` network secret is injected by the session proxy for `vercel.com`, so call `https://vercel.com/api/...` with `teamId=team_pXupCFZg7PgjbRtGurBP4Vpb` and no auth header. Requests to `api.vercel.com` arrive without the token and fail.
+
+- History: the original project (`prj_M3kApApZlXqJYKBXeaWyl7K0uOwy`) lived on the previous account and is not reachable from the new one. On 2026-12-09 the operator moved the repo and explicitly asked for a redeploy; the project above was created then with the same name and settings, and the same URL.
 
 - `site/` is committed and served as-is. `vercel.json` sets `outputDirectory` to `site` and stubs out both the install and build commands, so a deploy is a file copy and cannot fail on a toolchain problem. If a change needs to appear on the live gallery, regenerate `site/` locally with `pnpm build` and commit the result.
 

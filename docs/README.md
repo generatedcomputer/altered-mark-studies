@@ -2,7 +2,7 @@
 
 Everything decided about the ALTERED rebrand: domain, wordmark, and brand mark. Written so a cold session can resume without the original conversations. Operating rules live in the root `AGENTS.md`.
 
-Last updated: 2026-10-03, round 6.
+Last updated: 2026-12-09, round 6 (repository moved and redeployed; no design change).
 
 ## Status
 
@@ -18,13 +18,15 @@ The mark is in refinement, not finished. The operator's favourite is **X1**, rou
 
 ## Live gallery
 
-Deployed from `main` of this repository by Vercel (project `prj_M3kApApZlXqJYKBXeaWyl7K0uOwy`):
+Deployed from `main` of `generatedcomputer/altered-mark-studies` by Vercel (team `generatedcomputer`, `team_pXupCFZg7PgjbRtGurBP4Vpb`; project `generated-mark-studies`, `prj_YSn0Epwtm7FK5J7ri3rSXpuWPNc3`). How to reach the API is in `AGENTS.md` under Vercel.
 
 - <https://generated-mark-studies.vercel.app/6/> is current. `/1/` through `/5/` are preserved.
 - Round 1's layout is the one the operator wants the eventual landing page to resemble.
 - The operator reviews on the live site. Link sheets there rather than pasting screenshots into chat.
 
-`site/` is committed and served as-is, so a deploy copies files and runs nothing. The earlier `altered-mark-studies.vercel.app` was deployed from a scratch directory and is superseded.
+`site/` is committed and served as-is, so a deploy copies files and runs nothing. The earlier `altered-mark-studies.vercel.app` was deployed from a scratch directory in round 5 and is superseded; it is unrelated to the repository now being named `altered-mark-studies`.
+
+On 2026-12-09 the repository moved to the `generatedcomputer` organisation and the Vercel project was recreated on the new team with the same name, settings and URL. The served content is unchanged from round 6.
 
 ## Source conversations
 
